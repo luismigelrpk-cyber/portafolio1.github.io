@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Web Dev Academy | Aprende HTML, CSS y JS</title>
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1>WebDev<span>Academy</span></h1>
+                <button id="theme-toggle" class="icon-btn">
+                    <span class="theme-icon light">☀️</span>
+                    <span class="theme-icon dark">🌙</span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-search">
+                    <input type="text" id="sidebar-filter" placeholder="Buscar ejercicio/proyecto...">
+                </div>
+                <div class="nav-group">
+                    <h3>EJERCICIOS</h3>
+                    <ul id="exercise-list"></ul>
+                </div>
+                <div class="nav-group">
+                    <h3>PROYECTOS</h3>
+                    <ul id="project-list"></ul>
+                </div>
+                <div class="nav-group">
+                    <button id="btn-cheatsheet" class="nav-item">
+                        <span class="icon">📜</span> Cheat Sheet
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="progress-container">
+                    <span>Progreso General</span>
+                    <div class="progress-bar">
+                        <div id="main-progress" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <button id="menu-toggle" class="icon-btn">☰</button>
+                <h2 id="current-title">Cargando...</h2>
+            </header>
+
+            <section id="view-lesson" class="content-view active">
+                <div class="lesson-layout">
+                    <div class="lesson-info box">
+                        <div id="lesson-description"></div>
+                        <div class="real-world-context" id="project-context">
+                        </div>
+                    </div>
+
+                    <div class="editor-section">
+                        <div class="editor-tabs">
+                            <button class="tab-btn active" data-file="html">HTML</button>
+                            <button class="tab-btn" data-file="css">CSS</button>
+                            <button class="tab-btn" data-file="js">JS</button>
+                        </div>
+                        <div class="editor-container">
+                            <textarea id="code-editor" spellcheck="false"></textarea>
+                        </div>
+                        <div class="editor-actions">
+                            <button id="btn-run" class="primary-btn">Ejecutar Código</button>
+                            <button id="btn-reset" class="secondary-btn">Resetear</button>
+                            <button id="btn-complete" class="success-btn">Completar</button>
+                        </div>
+                    </div>
+
+                    <div class="preview-section box">
+                        <div class="preview-header">
+                            <h3>Vista Previa (Android/PC)</h3>
+                            <button id="btn-fullscreen" class="icon-btn" title="Pantalla Completa">📱</button>
+                        </div>
+                        <div class="iframe-container">
+                            <iframe id="preview-frame"></iframe>
+                        </div>
+                        <div class="console-box">
+                            <div class="console-header">
+                                <h3>Consola de Salida</h3>
+                                <div class="console-actions">
+                                    <button id="btn-clear-console" class="mini-btn">Limpiar</button>
+                                    <button id="btn-copy-console" class="mini-btn">Copiar</button>
+                                </div>
+                            </div>
+                            <div id="console-output"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-cheatsheet" class="content-view">
+                <div class="cheatsheet-container box">
+                    <h2>Guía Completa de Referencia</h2>
+                    <input type="text" id="cheat-search" placeholder="Busca etiquetas, propiedades, funciones...">
+                    <div id="cheat-content"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

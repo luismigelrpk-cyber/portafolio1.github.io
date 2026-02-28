@@ -1,0 +1,181 @@
+/* ========================
+   CHEATSHEET STYLES
+   ======================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --cs-bg: #f8fafc;
+    --cs-card-bg: #ffffff;
+    --cs-accent: #4f46e5;
+    --cs-text: #1e293b;
+    --cs-text-light: #64748b;
+    --cs-border: #e2e8f0;
+    --cs-code-bg: #f1f5f9;
+    --cs-tag: #4f46e5;
+    --cs-attr: #9333ea;
+    --cs-val: #059669;
+}
+
+[data-theme="dark"] {
+    --cs-bg: #0f172a;
+    --cs-card-bg: #1e293b;
+    --cs-accent: #818cf8;
+    --cs-text: #f1f5f9;
+    --cs-text-light: #94a3b8;
+    --cs-border: #334155;
+    --cs-code-bg: #0f172a;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--cs-bg);
+    color: var(--cs-text);
+    margin: 0;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+.cs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.cs-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.cs-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cs-header p {
+    color: var(--cs-text-light);
+    font-size: 1.1rem;
+}
+
+.cs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+.cs-card {
+    background: var(--cs-card-bg);
+    border: 1px solid var(--cs-border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cs-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.cs-card h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-section-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--cs-bg);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.cs-item {
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--cs-border);
+    padding-bottom: 12px;
+}
+
+.cs-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.cs-item-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cs-text-light);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.cs-code-block {
+    background: var(--cs-code-bg);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    line-height: 1.5;
+}
+
+.tag {
+    color: var(--cs-tag);
+}
+
+.attr {
+    color: var(--cs-attr);
+}
+
+.val {
+    color: var(--cs-val);
+}
+
+.comm {
+    color: var(--cs-text-light);
+    font-style: italic;
+}
+
+.cs-footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid var(--cs-border);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--cs-accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.back-link:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+    .cs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cs-header h1 {
+        font-size: 2rem;
+    }
+}
